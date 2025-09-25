@@ -262,10 +262,10 @@ async def main():
             InitializationOptions(
                 server_name="conversation-organizer",
                 server_version="1.0.0",
-                capabilities=organizer.server.get_capabilities(
-                    notification_options=None,
-                    experimental_capabilities=None
-                )
+            capabilities=organizer.server.get_capabilities(
+                notification_options=None,
+                experimental_capabilities=None
+            )
             )
         )
 
