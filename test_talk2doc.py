@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-对话整理MCP工具测试文件
+Talk2Doc MCP 工具测试文件
 """
 
 import pytest

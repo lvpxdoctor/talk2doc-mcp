@@ -1,4 +1,4 @@
-# 对话整理MCP工具部署指南
+# Talk2Doc MCP 工具部署指南
 
 ## 快速部署
 
@@ -7,7 +7,7 @@
 1. **克隆项目**
 ```bash
 git clone <repository-url>
-cd conversation-organizer-mcp
+cd talk2doc-mcp
 ```
 
 2. **安装依赖**
@@ -42,14 +42,14 @@ docker-compose down
 2. **使用Docker命令**
 ```bash
 # 构建镜像
-docker build -t conversation-organizer-mcp .
+docker build -t talk2doc-mcp .
 
 # 运行容器
 docker run -d \
-  --name conversation-organizer \
+  --name talk2doc \
   -v $(pwd)/documents:/app/documents \
   -p 8080:8080 \
-  conversation-organizer-mcp
+  talk2doc-mcp
 ```
 
 ## 配置MCP客户端
@@ -61,9 +61,9 @@ docker run -d \
 ```json
 {
   "mcpServers": {
-    "conversation-organizer": {
+    "talk2doc": {
       "command": "python",
-      "args": ["/path/to/conversation-organizer-mcp/main.py"],
+      "args": ["/path/to/talk2doc-mcp/main.py"],
       "env": {
         "DOCUMENT_PATH": "/path/to/your/documents"
       }
@@ -79,9 +79,9 @@ docker run -d \
 ```json
 {
   "mcpServers": {
-    "conversation-organizer": {
+    "talk2doc": {
       "command": "python",
-      "args": ["/path/to/conversation-organizer-mcp/main.py"]
+      "args": ["/path/to/talk2doc-mcp/main.py"]
     }
   }
 }
@@ -140,7 +140,7 @@ docker run -d \
 tail -f conversation_organizer.log
 
 # 查看Docker日志
-docker-compose logs -f conversation-organizer
+docker-compose logs -f talk2doc
 ```
 
 ### 性能优化

@@ -1,32 +1,41 @@
-# 对话整理MCP工具
+# Talk2Doc MCP 工具
 
-一个用于Cursor等MCP兼容工具的对话整理工具，能够自动将对话内容整理成结构化文档，并支持持续优化。
+一个智能的对话转文档工具，专为 Cursor 等 MCP 兼容工具设计。能够自动将对话内容整理成结构化文档，支持持续优化和智能重构。
 
-## 功能特性
+## ✨ 功能特性
 
-### 核心功能
-- **智能触发**：对话观点结束时自动触发，关键词手动触发
-- **结构化整理**：类似公众号文章的结构化呈现
-- **AI辅助**：利用MCP对话框的AI能力优化内容整理质量
-- **多文档管理**：每个chat窗口对应独立文档
-- **代码支持**：自动识别并格式化为Markdown代码块
-- **全局文档重构**：每次更新都重新审视整个文档结构，保持逻辑性和完整性
+### 🎯 核心功能
+- **🤖 智能触发**：对话观点结束时自动触发，关键词手动触发
+- **📝 结构化整理**：类似公众号文章的结构化呈现
+- **🧠 AI辅助优化**：利用MCP对话框的AI能力优化内容整理质量
+- **📁 多文档管理**：每个chat窗口对应独立文档
+- **💻 代码支持**：自动识别并格式化为Markdown代码块
+- **🔄 全局文档重构**：每次更新都重新审视整个文档结构，保持逻辑性和完整性
 
-### 技术特性
-- **Python实现**：基于Python 3.8+开发
-- **MCP协议**：完全兼容MCP协议标准
-- **Docker支持**：提供Docker和Docker Compose部署方式
-- **配置灵活**：支持多种配置选项
-- **错误处理**：完善的错误处理和日志记录
+### 🚀 使用场景
+- **产品规划**：将产品讨论整理成规划文档
+- **技术讨论**：将技术方案讨论整理成技术文档
+- **会议记录**：将会议对话整理成会议纪要
+- **学习笔记**：将学习讨论整理成知识文档
+- **项目管理**：将项目讨论整理成项目文档
 
-## 快速开始
+### 🛠️ 技术特性
+- **🐍 Python实现**：基于Python 3.8+开发
+- **🔌 MCP协议**：完全兼容MCP协议标准
+- **🐳 Docker支持**：提供Docker和Docker Compose部署方式
+- **⚙️ 配置灵活**：支持多种配置选项
+- **🛡️ 错误处理**：完善的错误处理和日志记录
+
+## 🚀 快速开始
+
+> 💡 **新用户推荐**：查看 [快速开始指南](QUICK_START.md) 获得更详细的上手指南
 
 ### 方式一：直接部署
 
 1. **克隆项目**
 ```bash
 git clone <repository-url>
-cd conversation-organizer-mcp
+cd talk2doc-mcp
 ```
 
 2. **安装依赖**
@@ -39,9 +48,9 @@ pip install -r requirements.txt
 ```json
 {
   "mcpServers": {
-    "conversation-organizer": {
+    "talk2doc": {
       "command": "python",
-      "args": ["/path/to/conversation-organizer-mcp/main.py"]
+      "args": ["/path/to/talk2doc-mcp/main.py"]
     }
   }
 }
@@ -56,16 +65,16 @@ python main.py
 
 1. **构建镜像**
 ```bash
-docker build -t conversation-organizer-mcp .
+docker build -t talk2doc-mcp .
 ```
 
 2. **运行容器**
 ```bash
 docker run -d \
-  --name conversation-organizer \
+  --name talk2doc \
   -v /path/to/documents:/app/documents \
   -p 8080:8080 \
-  conversation-organizer-mcp
+  talk2doc-mcp
 ```
 
 3. **使用Docker Compose**
@@ -73,17 +82,47 @@ docker run -d \
 docker-compose up -d
 ```
 
-## 使用方法
+## 📖 使用方法
 
-### 自动整理
+### 🤖 自动整理
 正常对话，工具会自动在适当时机整理对话内容。
 
-### 手动整理
-在对话中说"整理对话"即可触发手动整理。
+### 🎯 手动整理
+在对话中说以下关键词之一即可触发：
+- "整理对话"
+- "总结一下"
+- "梳理内容"
+- "organize"
+- "summarize"
 
-### 设置配置
+### ⚙️ 设置配置
 - **设置文档路径**：`设置文档路径 /path/to/documents`
 - **设置文档标题**：`设置文档标题 我的产品规划`
+
+## 💡 使用示例
+
+### 示例1：产品规划讨论
+```
+用户：我想开发一个AI聊天机器人
+AI：好的，我们来规划一下这个项目...
+用户：需要考虑用户界面、后端API、数据库设计
+AI：让我详细分析每个模块...
+[对话结束，自动生成结构化文档]
+```
+
+### 示例2：技术方案讨论
+```
+用户：整理对话
+AI：正在整理技术方案讨论...
+[生成包含代码示例的技术文档]
+```
+
+### 示例3：会议记录整理
+```
+用户：总结一下今天的会议内容
+AI：正在整理会议记录...
+[生成结构化的会议纪要]
+```
 
 ## 文档结构
 
@@ -154,36 +193,67 @@ docker-compose up -d
 
 ### 项目结构
 ```
-conversation-organizer-mcp/
+talk2doc-mcp/
 ├── main.py                 # MCP服务器主文件
 ├── conversation_parser.py  # 对话内容解析
 ├── ai_processor.py        # AI内容处理
 ├── document_manager.py    # 文档管理
 ├── formatter.py          # Markdown格式化
 ├── config.py             # 配置文件
+├── talk2doc_config.json  # 配置文件
 ├── requirements.txt      # 依赖包
-├── Dockerfile            # Docker镜像构建文件
-├── docker-compose.yml    # Docker Compose配置
 ├── setup.py             # 安装脚本
-└── README.md            # 使用说明
+├── test_talk2doc.py     # 测试文件
+├── demo.py              # 演示脚本
+├── Dockerfile           # Docker镜像构建文件
+├── docker-compose.yml   # Docker Compose配置
+├── Makefile            # 构建脚本
+├── .gitignore          # Git忽略文件
+├── README.md           # 使用说明
+├── QUICK_START.md      # 快速开始指南
+├── API.md              # API文档
+├── DEPLOYMENT.md       # 部署指南
+└── PROJECT_SUMMARY.md  # 项目总结
 ```
 
 ### 开发环境设置
 ```bash
 # 安装开发依赖
-pip install -r requirements.txt[dev]
+make install-dev
 
 # 运行测试
-pytest
+make test
 
 # 代码格式化
-black .
+make format
 
 # 代码检查
-flake8 .
+make lint
 
-# 类型检查
-mypy .
+# 清理临时文件
+make clean
+```
+
+### 使用 Makefile
+项目提供了 Makefile 来简化常用操作：
+
+```bash
+# 查看所有可用命令
+make help
+
+# 安装依赖
+make install
+
+# 运行测试
+make test
+
+# 运行服务
+make run
+
+# Docker 操作
+make docker-build
+make docker-run
+make docker-stop
 ```
 
 ## 贡献指南

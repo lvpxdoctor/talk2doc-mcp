@@ -17,14 +17,14 @@ def read_requirements():
         return [line.strip() for line in fh if line.strip() and not line.startswith("#")]
 
 setup(
-    name="conversation-organizer-mcp",
+    name="talk2doc-mcp",
     version="1.0.0",
-    author="Conversation Organizer Team",
-    author_email="team@conversation-organizer.com",
-    description="一个用于Cursor等MCP兼容工具的对话整理工具",
+    author="Talk2Doc Team",
+    author_email="team@talk2doc.com",
+    description="一个智能的对话转文档工具，专为 Cursor 等 MCP 兼容工具设计",
     long_description=read_readme(),
     long_description_content_type="text/markdown",
-    url="https://github.com/conversation-organizer/conversation-organizer-mcp",
+    url="https://github.com/talk2doc/talk2doc-mcp",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 4 - Beta",
@@ -58,18 +58,18 @@ setup(
     },
     entry_points={
         "console_scripts": [
-            "conversation-organizer=main:main",
+            "talk2doc=main:main",
         ],
     },
     include_package_data=True,
     package_data={
         "": ["*.json", "*.yaml", "*.yml", "*.md", "*.txt"],
     },
-    keywords="mcp, conversation, organizer, markdown, document, ai",
+    keywords="mcp, talk2doc, conversation, document, markdown, ai, cursor",
     project_urls={
-        "Bug Reports": "https://github.com/conversation-organizer/conversation-organizer-mcp/issues",
-        "Source": "https://github.com/conversation-organizer/conversation-organizer-mcp",
-        "Documentation": "https://conversation-organizer.readthedocs.io/",
+        "Bug Reports": "https://github.com/talk2doc/talk2doc-mcp/issues",
+        "Source": "https://github.com/talk2doc/talk2doc-mcp",
+        "Documentation": "https://talk2doc.readthedocs.io/",
     },
 )
 
