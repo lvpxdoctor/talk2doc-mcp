@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  conversation-organizer:
+    build: .
+    container_name: conversation-organizer-mcp
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./documents:/app/documents
+      - ./config:/app/config
+      - ./logs:/app/logs
+    environment:
+      - DOCUMENT_PATH=/app/documents
+      - LOG_LEVEL=INFO
+      - PYTHONPATH=/app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - conversation-network
+
+  # 可选：添加Nginx反向代理
+  nginx:
+    image: nginx:alpine
+    container_name: conversation-organizer-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - conversation-organizer
+    restart: unless-stopped
+    networks:
+      - conversation-network
+
+networks:
+  conversation-network:
+    driver: bridge
+
+volumes:
+  documents:
+    driver: local
+  config:
+    driver: local
+  logs:
+    driver: local
+
